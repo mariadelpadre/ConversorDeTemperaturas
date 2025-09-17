@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ConversorDeTemperaturas.MainPage">
+    <!-- Página principal do aplicativo. Define o layout visual da interface. -->
+
+    <ScrollView>
+        <!-- Permite que o conteúdo role verticalmente, útil em dispositivos com tela pequena. -->
+
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <!-- Empilha os elementos verticalmente com espaçamento de 15 unidades entre eles
+                 e um padding (margem interna) de 20 em todos os lados. -->
+
+            <Label Text="Conversor de Temperatura" FontSize="24" HorizontalOptions="Center" />
+            <!-- Título da página, centralizado horizontalmente com tamanho de fonte 24. -->
+
+            <Entry Placeholder="Digite o valor" Text="{Binding Input}" Keyboard="Numeric" />
+            <!-- Campo de entrada para o usuário digitar o valor a ser convertido.
+                 'Text' está vinculado à propriedade 'Input' do ViewModel.
+                 'Keyboard="Numeric"' define que o teclado numérico será exibido. -->
+
+            <Label Text="De:" />
+            <!-- Rótulo indicando que o próximo Picker é para a unidade de origem. -->
+
+            <Picker ItemsSource="{Binding Units}" SelectedItem="{Binding FromUnit}" />
+            <!-- Menu suspenso (dropdown) que lista as unidades disponíveis.
+                 'ItemsSource' está vinculado à propriedade 'Units' (enum Temperatura).
+                 'SelectedItem' está vinculado à propriedade 'FromUnit' do ViewModel. -->
+
+            <Label Text="Para:" />
+            <!-- Rótulo indicando que o próximo Picker é para a unidade de destino. -->
+
+            <Picker ItemsSource="{Binding Units}" SelectedItem="{Binding ToUnit}" />
+            <!-- Outro menu suspenso para escolher a unidade de destino.
+                 Também usa o enum 'Units' e está vinculado à propriedade 'ToUnit'. -->
+
+            <Button Text="Converter" Command="{Binding ConvertCommand}" />
+            <!-- Botão que, ao ser clicado, executa o comando de conversão.
+                 Está vinculado à propriedade 'ConvertCommand' do ViewModel,
+                 que chama o método 'ConvertTemperatura'. -->
+
+            <Label Text="{Binding Result}" FontSize="18" TextColor="DarkRed" HorizontalOptions="Center" />
+            <!-- Label que exibe o resultado da conversão.
+                 Vinculado à propriedade 'Result' do ViewModel.
+                 Estilizado com fonte tamanho 18 e cor vermelha escura, centralizado. -->
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
+<!-- Fim da definição da ContentPage -->
